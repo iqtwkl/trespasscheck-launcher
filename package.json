@@ -1,0 +1,12 @@
+{
+  "name": "vibe-audit",
+  "version": "0.1.0",
+  "description": "Runs the Vibe Audit security check from npx: downloads the verified binary for your OS, then starts it.",
+  "private": true,
+  "type": "module",
+  "bin": { "vibe-audit": "bin/vibe-audit.js" },
+  "files": ["bin", "lib", "release.json"],
+  "engines": { "node": ">=18.17" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "license": "MIT"
+}
