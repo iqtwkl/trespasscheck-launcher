@@ -91,7 +91,7 @@ This looks for secrets, vulnerable and malicious packages, and hidden instructio
 
 ## Trial and license
 
-Everything works for 14 days from your first scan. After that, `scan` and `retest` need a license:
+Everything works for 14 days from your first scan. After that, `scan` and `retest` need a license. To buy one, write to iqtwkl@gmail.com. You receive a license file; install it with:
 
 ```bash
 npx trespasscheck license install my.license
@@ -107,5 +107,5 @@ Your code, test accounts and results stay on your computer. There is no telemetr
 | Message | What to do |
 |---|---|
 | `environment variable VA_PASS_A is not set` | Repeat step 2 in the same terminal window |
-| `the 14-day trial is over` | Install a license |
+| `the 14-day trial is over` | Buy a license from iqtwkl@gmail.com and install it |
 | Exit code 3 | Nothing could be tested. Check that the app runs and that `openapi` points to the right place |

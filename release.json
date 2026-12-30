@@ -1,5 +1,18 @@
 {
   "version": "0.1.0",
-  "baseUrl": "",
-  "files": {}
+  "baseUrl": "https://github.com/iqtwkl/trespasscheck-launcher/releases/download",
+  "files": {
+    "darwin-arm64": {
+      "sha256": "68f613e3c020e823bb91b4e2cb822dd355b077704cdf0a0834bec19509293958",
+      "bytes": 6273328
+    },
+    "linux-x64": {
+      "sha256": "88cdf23804c918df8d36b74ef4200bcf8c93b9f67a82582182794aaa76884d09",
+      "bytes": 8283784
+    },
+    "win32-x64": {
+      "sha256": "d7926d5f5aa68ece1a69a6b5002d7803a7e865744ab9d4610aaf90c8cb272ecd",
+      "bytes": 6637568
+    }
+  }
 }
