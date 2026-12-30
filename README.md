@@ -136,7 +136,7 @@ trespasscheck-win32-x64.exe
 node scripts/make-release.mjs <folder> <version> <base-url>
 ```
 
-Upload the binaries to `<base-url>/v<version>/`, then publish the package. Set `version` in `package.json` to match. Update the version in the download links above.
+Upload the binaries and `THIRD-PARTY-LICENSES.txt` to `<base-url>/v<version>/`, then publish the package. Set `version` in `package.json` to match. Update the version in the download links above.
 
 ## Development
 
@@ -145,3 +145,9 @@ npm test
 ```
 
 The tests run the launcher against a local HTTP server with a stub binary. They cover the first download, the cache, a wrong checksum, a tampered cache file, refused plain HTTP, an unreachable server, and the absence of install scripts. They need a POSIX shell for the stub, so the download tests are skipped on Windows.
+
+## Licenses
+
+- **This launcher** is open source under the [MIT License](LICENSE).
+- **The scanner binary** is not covered by that license. It is proprietary: free for the 14-day trial, then under a paid license.
+- **Open source components** in the scanner keep their own licenses, listed in [THIRD-PARTY-LICENSES.txt](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/THIRD-PARTY-LICENSES.txt).
