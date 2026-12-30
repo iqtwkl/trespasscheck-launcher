@@ -2,22 +2,57 @@
 
 A small, open launcher for the TrespassCheck CLI. It downloads the engine binary for your operating system, checks it against a pinned SHA-256, and runs it. The engine itself is closed source; this package is the part you can read.
 
-Early development: the package is `private` and no release has been published yet.
+Early development: version 0.1.0 is a pre-release. It is not on npm yet, so run it from this repository as shown below.
+
+## Download
+
+**With npx (recommended).** Nothing to download by hand: the first command fetches the binary for your system, checks it, and keeps it in a cache. Needs Node.js 18.17 or newer and Git.
+
+```bash
+npx github:iqtwkl/trespasscheck-launcher --version
+```
+
+**By hand, without Node.js.** Get the file for your system from the [v0.1.0 release](https://github.com/iqtwkl/trespasscheck-launcher/releases/tag/v0.1.0):
+
+| System | File |
+|---|---|
+| Linux x64 | [trespasscheck-linux-x64](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-linux-x64) |
+| macOS, Apple silicon | [trespasscheck-darwin-arm64](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-darwin-arm64) |
+| Windows x64 | [trespasscheck-win32-x64.exe](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-win32-x64.exe) |
+
+Linux (on macOS, use the `darwin-arm64` file and `shasum -a 256`):
+
+```bash
+curl -fL -o trespasscheck https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-linux-x64
+sha256sum trespasscheck
+chmod +x trespasscheck
+./trespasscheck --version
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest -OutFile trespasscheck.exe https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-win32-x64.exe
+Get-FileHash trespasscheck.exe
+.\trespasscheck.exe --version
+```
+
+Compare the hash with the `sha256` for your system in [release.json](release.json) before you run the file. The binaries are not signed by Apple or Microsoft yet, so your system may show a warning.
+
+With a file you downloaded by hand, write `./trespasscheck` (or `.\trespasscheck.exe`) wherever the guides say `npx github:iqtwkl/trespasscheck-launcher`.
 
 ## Use
 
-Once a release is published:
-
 ```bash
-npx trespasscheck init
-npx trespasscheck scan --live --no-repo
+npx github:iqtwkl/trespasscheck-launcher init
+npx github:iqtwkl/trespasscheck-launcher scan --live --no-repo
 ```
 
-New here? Follow [GETTING-STARTED.md](GETTING-STARTED.md).
+New here? Follow the guide in [English](GETTING-STARTED.md) or [Bahasa Indonesia](GETTING-STARTED.id.md).
 
 Arguments, output and exit code come straight from the engine. The launcher prints its own messages to stderr only, so `--json` output on stdout stays clean for CI.
 
-Requires Node.js 18.17 or newer. Supported: Linux x64, macOS arm64, Windows x64.
+Supported: Linux x64, macOS arm64, Windows x64.
 
 ## What it does
 
@@ -56,7 +91,7 @@ trespasscheck-win32-x64.exe
 node scripts/make-release.mjs <folder> <version> <base-url>
 ```
 
-Upload the binaries to `<base-url>/v<version>/`, then publish the package. Set `version` in `package.json` to match.
+Upload the binaries to `<base-url>/v<version>/`, then publish the package. Set `version` in `package.json` to match. Update the version in the download links above.
 
 ## Development
 

@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "bin": { "trespasscheck": "bin/trespasscheck.js" },
-  "files": ["bin", "lib", "release.json", "GETTING-STARTED.md"],
+  "files": ["bin", "lib", "release.json", "GETTING-STARTED.md", "GETTING-STARTED.id.md"],
   "engines": { "node": ">=18.17" },
   "scripts": { "test": "node --test \"test/*.test.js\"" },
   "license": "MIT"
