@@ -90,7 +90,9 @@ The id is next to each finding, such as `VA-1.2-9028551f`. It says `FIXED`, `STI
 npx github:iqtwkl/trespasscheck-launcher scan
 ```
 
-This looks for secrets, vulnerable and malicious packages, and hidden instructions in AI rule files. **The first run downloads a lot:** about 1.9 GB of vulnerability data, plus 225 MB for npm projects. Add `--offline` to skip the downloads; the checks that need them are then reported as not tested.
+This looks for secrets, vulnerable and malicious packages, and hidden instructions in AI rule files. **The first run needs downloads:** about 220 MB, plus 226 MB for npm projects. Unpacked, they take about 2 GB of disk space. You see the list and the sizes first, and nothing is downloaded until you answer `y`. If you say no, the scan still runs and reports the checks that need them as not tested.
+
+The data is updated at most once a day, and you are asked again each time. Add `--download` to allow downloads without a question, for example in CI, or `--offline` to never download.
 
 ## Trial and license
 

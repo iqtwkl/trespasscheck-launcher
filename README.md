@@ -6,7 +6,7 @@ TrespassCheck is a command-line security check for web apps and APIs, made for d
 
 It uses fixed rules, not AI, and it runs on your computer.
 
-> Early development: version 0.1.0 is a pre-release. It is not on npm yet, so run it from this repository as shown below.
+> Early development: version 0.1.1 is a pre-release. It is not on npm yet, so run it from this repository as shown below.
 
 ## What it checks
 
@@ -24,7 +24,7 @@ Each finding is **confirmed** (the response or file proves it) or **needs review
 
 ### What it does not check
 
-Version 0.1.0 automates 20 of the 43 controls in its checklist. Among others, it does not test for:
+Version 0.1.1 automates 20 of the 43 controls in its checklist. Among others, it does not test for:
 
 - users changing or deleting other users' data (it only reads),
 - SQL injection, script injection and file uploads,
@@ -37,7 +37,7 @@ A clean report does not prove that your app is secure, and it does not replace a
 
 - **It only reads.** Apart from login, it sends only GET requests. If a GET in your app changes something, that change still happens, so use a local or staging app with dummy data and list such addresses under `skip`.
 - **It stays on your app.** It calls only localhost and the hosts you list in `allowed_hosts`, and does not follow redirects.
-- **Your data stays with you.** Your code, test accounts and results are not uploaded. There is no telemetry and no sign-up. The source code scan downloads Gitleaks, Trivy and their data from their own sources.
+- **Your data stays with you.** Your code, test accounts and results are not uploaded. There is no telemetry and no sign-up. The source code scan downloads Gitleaks, Trivy and lists of known bad packages from their own sources, after asking you.
 - **Passwords are not stored.** They are read from environment variables, not from the config file.
 - **Keep the report private.** It describes the weak spots of your app.
 
@@ -53,18 +53,18 @@ The scanner itself is closed source. This repository holds the launcher: the sma
 npx github:iqtwkl/trespasscheck-launcher --version
 ```
 
-**By hand, without Node.js.** Get the file for your system from the [v0.1.0 release](https://github.com/iqtwkl/trespasscheck-launcher/releases/tag/v0.1.0):
+**By hand, without Node.js.** Get the file for your system from the [v0.1.1 release](https://github.com/iqtwkl/trespasscheck-launcher/releases/tag/v0.1.1):
 
 | System | File |
 |---|---|
-| Linux x64 | [trespasscheck-linux-x64](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-linux-x64) |
-| macOS, Apple silicon | [trespasscheck-darwin-arm64](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-darwin-arm64) |
-| Windows x64 | [trespasscheck-win32-x64.exe](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-win32-x64.exe) |
+| Linux x64 | [trespasscheck-linux-x64](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.1/trespasscheck-linux-x64) |
+| macOS, Apple silicon | [trespasscheck-darwin-arm64](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.1/trespasscheck-darwin-arm64) |
+| Windows x64 | [trespasscheck-win32-x64.exe](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.1/trespasscheck-win32-x64.exe) |
 
 Linux (on macOS, use the `darwin-arm64` file and `shasum -a 256`):
 
 ```bash
-curl -fL -o trespasscheck https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-linux-x64
+curl -fL -o trespasscheck https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.1/trespasscheck-linux-x64
 sha256sum trespasscheck
 chmod +x trespasscheck
 ./trespasscheck --version
@@ -73,7 +73,7 @@ chmod +x trespasscheck
 Windows PowerShell:
 
 ```powershell
-Invoke-WebRequest -OutFile trespasscheck.exe https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/trespasscheck-win32-x64.exe
+Invoke-WebRequest -OutFile trespasscheck.exe https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.1/trespasscheck-win32-x64.exe
 Get-FileHash trespasscheck.exe
 .\trespasscheck.exe --version
 ```
@@ -88,6 +88,14 @@ With a file you downloaded by hand, write `./trespasscheck` (or `.\trespasscheck
 npx github:iqtwkl/trespasscheck-launcher init
 npx github:iqtwkl/trespasscheck-launcher scan --live --no-repo
 ```
+
+The second command tests your running app and downloads nothing more. To check your source code, run this in your project folder:
+
+```bash
+npx github:iqtwkl/trespasscheck-launcher scan
+```
+
+The first time, it asks before downloading about 220 MB, plus 226 MB for npm projects (about 2 GB on disk). If you say no, it runs without the checks that need the downloads. `--offline` never downloads and never asks; `--download` allows it without asking, for example in CI.
 
 New here? Follow the guide in [English](GETTING-STARTED.md) or [Bahasa Indonesia](GETTING-STARTED.id.md).
 
@@ -150,4 +158,4 @@ The tests run the launcher against a local HTTP server with a stub binary. They 
 
 - **This launcher** is open source under the [MIT License](LICENSE).
 - **The scanner binary** is not covered by that license. It is proprietary: free for the 14-day trial, then under a paid license.
-- **Open source components** in the scanner keep their own licenses, listed in [THIRD-PARTY-LICENSES.txt](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.0/THIRD-PARTY-LICENSES.txt).
+- **Open source components** in the scanner keep their own licenses, listed in [THIRD-PARTY-LICENSES.txt](https://github.com/iqtwkl/trespasscheck-launcher/releases/download/v0.1.1/THIRD-PARTY-LICENSES.txt).

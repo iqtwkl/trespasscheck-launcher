@@ -92,7 +92,9 @@ Id tertulis di tiap temuan, misalnya `VA-1.2-9028551f`. Hasilnya `FIXED` (sudah 
 npx github:iqtwkl/trespasscheck-launcher scan
 ```
 
-Perintah ini mencari secret, paket yang rentan atau berbahaya, dan instruksi tersembunyi di file aturan AI. **Unduhan pertamanya besar:** sekitar 1,9 GB data kerentanan, ditambah 225 MB untuk proyek npm. Tambahkan `--offline` untuk melewati unduhan; pemeriksaan yang membutuhkannya akan dilaporkan belum diuji.
+Perintah ini mencari secret, paket yang rentan atau berbahaya, dan instruksi tersembunyi di file aturan AI. **Pemakaian pertama perlu unduhan:** sekitar 220 MB, ditambah 226 MB untuk proyek npm. Setelah dibuka, datanya memakan sekitar 2 GB ruang disk. Daftar dan ukurannya ditampilkan dulu, dan tidak ada yang diunduh sebelum Anda menjawab `y`. Jika Anda menolak, scan tetap berjalan dan pemeriksaan yang membutuhkannya dilaporkan belum diuji.
+
+Data diperbarui paling sering sekali sehari, dan Anda akan ditanya lagi setiap kali. Tambahkan `--download` untuk mengizinkan unduhan tanpa pertanyaan, misalnya di CI, atau `--offline` untuk tidak pernah mengunduh.
 
 ## Uji coba dan lisensi
 

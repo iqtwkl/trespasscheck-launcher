@@ -1,6 +1,6 @@
 {
   "name": "trespasscheck",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Runs the TrespassCheck security check from npx: downloads the verified binary for your OS, then starts it.",
   "private": true,
   "type": "module",
