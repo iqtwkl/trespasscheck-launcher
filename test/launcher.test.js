@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { currentPlatform, cacheRoot } from '../lib/platform.js';
 
-const LAUNCHER = new URL('../bin/vibe-audit.js', import.meta.url).pathname;
+const LAUNCHER = new URL('../bin/trespasscheck.js', import.meta.url).pathname;
 const SCRIPT = '#!/bin/sh\nprintf "args:%s\\n" "$*"\nprintf "oops\\n" >&2\nexit 3\n';
 const hash = (text) => createHash('sha256').update(text).digest('hex');
 const posix = process.platform !== 'win32';
@@ -46,7 +46,7 @@ try { process.exitCode = await start(await ensureBinary({ release, log: (m) => p
 catch (e) { process.stderr.write(e.message + '\\n'); process.exitCode = 2; }`,
   );
   const child = spawn(process.execPath, [stub, ...args], {
-    env: { ...process.env, VIBE_AUDIT_CACHE: join(dir, 'cache'), VIBE_AUDIT_RELEASE_URL: url },
+    env: { ...process.env, TRESPASSCHECK_CACHE: join(dir, 'cache'), TRESPASSCHECK_RELEASE_URL: url },
   });
   let stdout = '';
   let stderr = '';
@@ -56,15 +56,15 @@ catch (e) { process.stderr.write(e.message + '\\n'); process.exitCode = 2; }`,
 }
 
 test('picks the right file per platform and rejects others', () => {
-  assert.equal(currentPlatform('linux', 'x64').file, 'vibe-audit-linux-x64');
-  assert.equal(currentPlatform('win32', 'x64').file, 'vibe-audit-win32-x64.exe');
+  assert.equal(currentPlatform('linux', 'x64').file, 'trespasscheck-linux-x64');
+  assert.equal(currentPlatform('win32', 'x64').file, 'trespasscheck-win32-x64.exe');
   assert.throws(() => currentPlatform('linux', 'arm64'), /not supported/);
 });
 
 test('cache folder follows the engine', () => {
-  assert.equal(cacheRoot({ VIBE_AUDIT_CACHE: '/x' }, 'linux'), '/x');
-  assert.equal(cacheRoot({ HOME: '/h' }, 'linux'), '/h/.cache/vibe-audit');
-  assert.equal(cacheRoot({ HOME: '/h' }, 'darwin'), '/h/Library/Caches/vibe-audit');
+  assert.equal(cacheRoot({ TRESPASSCHECK_CACHE: '/x' }, 'linux'), '/x');
+  assert.equal(cacheRoot({ HOME: '/h' }, 'linux'), '/h/.cache/trespasscheck');
+  assert.equal(cacheRoot({ HOME: '/h' }, 'darwin'), '/h/Library/Caches/trespasscheck');
 });
 
 test('downloads once, checks, passes arguments, keeps streams and exit code', { skip: !posix }, async () => {

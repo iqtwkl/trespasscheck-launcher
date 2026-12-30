@@ -1,17 +1,19 @@
-# Vibe Audit launcher
+# TrespassCheck launcher
 
-A small, open launcher for the Vibe Audit CLI. It downloads the engine binary for your operating system, checks it against a pinned SHA-256, and runs it. The engine itself is closed source; this package is the part you can read.
+A small, open launcher for the TrespassCheck CLI. It downloads the engine binary for your operating system, checks it against a pinned SHA-256, and runs it. The engine itself is closed source; this package is the part you can read.
 
-Working name and early development: the package is `private` and no release has been published yet.
+Early development: the package is `private` and no release has been published yet.
 
 ## Use
 
 Once a release is published:
 
 ```bash
-npx vibe-audit init
-npx vibe-audit scan --live
+npx trespasscheck init
+npx trespasscheck scan --live --no-repo
 ```
+
+New here? Follow [GETTING-STARTED.md](GETTING-STARTED.md).
 
 Arguments, output and exit code come straight from the engine. The launcher prints its own messages to stderr only, so `--json` output on stdout stays clean for CI.
 
@@ -31,23 +33,23 @@ The hashes live in `release.json`, inside the npm package, not on the download s
 - No install scripts and no dependencies.
 - Downloads use HTTPS only; plain HTTP is accepted for loopback addresses (used by the tests).
 - Files over 200 MB are refused.
-- Nothing is sent anywhere except the download request for the binary.
+- The launcher sends nothing except the download request for the binary.
 
 ## Settings
 
 | Variable | Purpose |
 |---|---|
-| `VIBE_AUDIT_CACHE` | Cache folder. Defaults to the same folder the engine uses: `~/.cache/vibe-audit`, `~/Library/Caches/vibe-audit`, or `%LOCALAPPDATA%\vibe-audit`. |
-| `VIBE_AUDIT_RELEASE_URL` | Download address instead of the one in `release.json`. The checksum is still enforced. |
+| `TRESPASSCHECK_CACHE` | Cache folder. Defaults to the same folder the engine uses: `~/.cache/trespasscheck`, `~/Library/Caches/trespasscheck`, or `%LOCALAPPDATA%\trespasscheck`. |
+| `TRESPASSCHECK_RELEASE_URL` | Download address instead of the one in `release.json`. The checksum is still enforced. |
 
 ## Making a release
 
 Put the three binaries in one folder with these names, then write `release.json`:
 
 ```
-vibe-audit-linux-x64
-vibe-audit-darwin-arm64
-vibe-audit-win32-x64.exe
+trespasscheck-linux-x64
+trespasscheck-darwin-arm64
+trespasscheck-win32-x64.exe
 ```
 
 ```bash

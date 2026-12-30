@@ -1,11 +1,11 @@
 {
-  "name": "vibe-audit",
+  "name": "trespasscheck",
   "version": "0.1.0",
-  "description": "Runs the Vibe Audit security check from npx: downloads the verified binary for your OS, then starts it.",
+  "description": "Runs the TrespassCheck security check from npx: downloads the verified binary for your OS, then starts it.",
   "private": true,
   "type": "module",
-  "bin": { "vibe-audit": "bin/vibe-audit.js" },
-  "files": ["bin", "lib", "release.json"],
+  "bin": { "trespasscheck": "bin/trespasscheck.js" },
+  "files": ["bin", "lib", "release.json", "GETTING-STARTED.md"],
   "engines": { "node": ">=18.17" },
   "scripts": { "test": "node --test \"test/*.test.js\"" },
   "license": "MIT"

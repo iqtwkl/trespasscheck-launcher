@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { ensureBinary, loadRelease, start } from '../lib/run.js';
 
-const log = (message) => process.stderr.write(`vibe-audit: ${message}\n`);
+const log = (message) => process.stderr.write(`trespasscheck: ${message}\n`);
 
 try {
   const binary = await ensureBinary({ release: await loadRelease(), log });

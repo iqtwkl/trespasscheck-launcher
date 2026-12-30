@@ -10,9 +10,9 @@ if (!dir || !version || !baseUrl) {
   process.exit(2);
 }
 const names = {
-  'vibe-audit-linux-x64': 'linux-x64',
-  'vibe-audit-darwin-arm64': 'darwin-arm64',
-  'vibe-audit-win32-x64.exe': 'win32-x64',
+  'trespasscheck-linux-x64': 'linux-x64',
+  'trespasscheck-darwin-arm64': 'darwin-arm64',
+  'trespasscheck-win32-x64.exe': 'win32-x64',
 };
 const files = {};
 for (const name of await readdir(dir)) {
